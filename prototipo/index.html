@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antoan — Prototipo de cinemáticas</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=zodiak@400,401,700,701&f[]=switzer@400,500,600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-intro">
+
+<!-- Capa de película: grano + rayas, siempre encima -->
+<div class="film" aria-hidden="true"><span class="scratch s1"></span><span class="scratch s2"></span></div>
+<!-- Marca de cambio de rollo -->
+<div class="cue" aria-hidden="true"></div>
+<!-- Destello dorado de transición -->
+<div class="leak" aria-hidden="true"></div>
+<!-- Timecode del sitio -->
+<div class="tc mono" aria-hidden="true"><i></i><span id="tc">00:00:00:00</span></div>
+<!-- Cursor de play -->
+<div class="cursor" aria-hidden="true"></div>
+
+<!-- ============ 1. APERTURA ============ -->
+<div class="intro" id="intro">
+  <div class="leader">
+    <svg viewBox="0 0 400 400" class="leader-ring">
+      <circle cx="200" cy="200" r="170" />
+      <circle cx="200" cy="200" r="140" />
+      <line x1="200" y1="0" x2="200" y2="400" /><line x1="0" y1="200" x2="400" y2="200" />
+    </svg>
+    <div class="sweep"></div>
+    <span class="count" id="count">3</span>
+  </div>
+  <div class="mark">
+    <img src="media/logo.png" alt="Antoan" id="logo">
+    <svg viewBox="0 0 720 720" class="tri"><defs><filter id="glow"><feGaussianBlur stdDeviation="6"/></filter></defs>
+      <polygon points="268,335 268,410 327,372" class="tri-glow" filter="url(#glow)"/>
+      <polygon points="268,335 268,410 327,372" class="tri-core"/>
+    </svg>
+  </div>
+  <button class="skip mono" id="skip">Saltar intro ▸▸</button>
+</div>
+
+<main id="site">
+  <header class="nav">
+    <img src="media/monograma.png" alt="Antoan" class="nav-logo">
+    <nav class="mono"><a href="#propio">Cartelera</a><a href="#marcas">Marcas</a><a href="#creditos">Contacto</a></nav>
+    <a class="nav-cta mono" href="#creditos">Instagram ↗</a>
+  </header>
+
+  <!-- ============ HERO: tríptico ============ -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="mono kicker">Editor de video · Creador</p>
+      <h1>Antoan<br><em>edita lo que también vive.</em></h1>
+      <p class="mono note">[ texto provisorio, el copy va después ]</p>
+    </div>
+    <div class="triptych">
+      <figure class="frame" data-clip="minecraft"><video src="media/minecraft-loop.mp4" poster="media/minecraft-poster.jpg" muted loop playsinline autoplay></video><figcaption class="mono">01 · Gaming</figcaption></figure>
+      <figure class="frame" data-clip="redes"><video src="media/redes-loop.mp4" poster="media/redes-poster.jpg" muted loop playsinline autoplay></video><figcaption class="mono">02 · Humor</figcaption></figure>
+      <figure class="frame" data-clip="negocio"><video src="media/negocio-loop.mp4" poster="media/negocio-poster.jpg" muted loop playsinline autoplay></video><figcaption class="mono">03 · Marcas</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ 2. CAPÍTULO: contenido propio ============ -->
+  <section class="chapter" id="propio" data-chapter>
+    <div class="chapter-bar"><h2 class="split">Contenido propio</h2><span class="chapter-r">Cartelera</span></div>
+  </section>
+
+  <!-- ============ 3. TIRA DE PELÍCULA ============ -->
+  <section class="reel" id="reel">
+    <div class="strip">
+      <div class="track" id="track">
+        <div class="cell intertitle"><p class="mono">Rollo 01</p><p class="it">Lo que hago<br><em>para mi canal</em></p></div>
+        <div class="cell clip" data-clip="minecraft" data-title="Minecraft controlado por una IA" data-meta="Short · 9:16 · 1:07" data-role="Edición, subtítulos, gancho">
+          <video src="media/minecraft-loop.mp4" poster="media/minecraft-poster.jpg" muted loop playsinline preload="metadata"></video>
+        </div>
+        <div class="cell clip" data-clip="redes" data-title="“Me estoy cortando el pelo”" data-meta="Sketch · 9:16 · 0:18" data-role="Idea, edición, remate">
+          <video src="media/redes-loop.mp4" poster="media/redes-poster.jpg" muted loop playsinline preload="metadata"></video>
+        </div>
+        <div class="cell intertitle"><p class="mono">Fin del rollo 01</p><p class="it"><em>Continúa…</em></p></div>
+      </div>
+    </div>
+    <div class="ficha">
+      <p class="mono" id="f-meta">—</p>
+      <h3 id="f-title">—</h3>
+      <p class="mono dim" id="f-role">—</p>
+    </div>
+  </section>
+
+  <!-- ============ 4. CAPÍTULO: marcas ============ -->
+  <section class="chapter" id="marcas" data-chapter>
+    <div class="chapter-bar"><h2 class="split">Para marcas</h2><span class="chapter-r">Cartelera</span></div>
+  </section>
+
+  <section class="brand">
+    <figure class="frame big" data-clip="negocio"><video src="media/negocio-loop.mp4" poster="media/negocio-poster.jpg" muted loop playsinline autoplay></video></figure>
+    <div class="brand-copy">
+      <p class="mono">Publicidad · 9:16 · 0:26</p>
+      <h3>Salinas Sport<br><em>“Look que necesitás hoy”</em></h3>
+      <p class="mono dim">Edición, subtítulos dinámicos, gráfica</p>
+      <button class="mono play-btn" data-clip="negocio">▶ Ver con sonido</button>
+    </div>
+  </section>
+
+  <!-- ============ 5. CRÉDITOS FINALES ============ -->
+  <section class="credits" id="creditos">
+    <div class="roll" id="roll">
+      <p class="mono">Una edición de</p>
+      <img src="media/logo.png" alt="Antoan" class="credits-logo">
+      <dl>
+        <dt class="mono">Edición</dt><dd>Antoan</dd>
+        <dt class="mono">Subtítulos y efectos</dt><dd>Antoan</dd>
+        <dt class="mono">Guion y humor</dt><dd>Antoan</dd>
+      </dl>
+      <p class="mono">Contacto</p>
+      <a class="big-link" href="#" target="_blank" rel="noopener">Instagram <em>@usuario</em></a>
+      <a class="link" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="link" href="#">Mail</a>
+      <p class="mono end">Fin</p>
+    </div>
+  </section>
+</main>
+
+<!-- Visor con sonido -->
+<div class="viewer" id="viewer" hidden>
+  <button class="mono close" id="close">Cerrar ✕</button>
+  <video id="viewer-video" controls playsinline></video>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
