@@ -42,12 +42,6 @@ em{font-style:italic;color:var(--gold)}
 
 /* ---------- 1. apertura ---------- */
 .intro{position:fixed;inset:0;z-index:70;background:#000;display:grid;place-items:center}
-.leader{position:absolute;width:min(56vmin,420px);aspect-ratio:1;display:grid;place-items:center}
-.leader-ring{position:absolute;inset:0;width:100%;height:100%}
-.leader-ring circle,.leader-ring line{fill:none;stroke:rgba(243,239,231,.55);stroke-width:2}
-.sweep{position:absolute;inset:7.5%;border-radius:50%;
-  background:conic-gradient(rgba(215,174,108,.32) calc(var(--p,0)*1turn),transparent 0)}
-.count{font-family:var(--serif);font-size:min(30vmin,220px);line-height:1;color:var(--white);position:relative}
 .mark{position:relative;width:min(62vmin,520px);aspect-ratio:1;opacity:0}
 .mark img{width:100%;height:100%;display:block}
 .tri{position:absolute;inset:0;width:100%;height:100%}

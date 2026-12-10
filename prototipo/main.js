@@ -5,9 +5,9 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-/* ---------------- 1. Apertura: cuenta regresiva → logo → el triángulo da play ---------------- */
+/* ---------------- 1. Apertura: logo → el triángulo da play ---------------- */
 function intro() {
-  const introEl = $("#intro"), count = $("#count"), sweep = $(".sweep");
+  const introEl = $("#intro");
   const done = () => {
     introEl.remove();
     document.body.classList.remove("is-intro");
@@ -19,16 +19,8 @@ function intro() {
   // el hero espera detrás, levemente acercado; se asienta mientras se abre el triángulo
   gsap.set([".triptych", ".hero-copy"], { scale: 1.12, opacity: .6 });
   const tl = gsap.timeline({ onComplete: done });
-  [3, 2, 1].forEach((n) => {
-    tl.call(() => { count.textContent = n; })
-      .fromTo(sweep, { "--p": 0 }, { "--p": 1, duration: .75, ease: "none" })
-      .to(".leader", { opacity: .55, duration: .04, yoyo: true, repeat: 1 }, "-=.3");
-  });
-  // destello de un fotograma y aparece el logo
-  tl.set(introEl, { background: "#f3efe7" })
-    .set(".leader", { display: "none" })
-    .set(introEl, { background: "#000" }, "+=.05")
-    .fromTo(".mark", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power2.out" })
+  // aparece el logo desde negro, como el primer fotograma de una proyección
+  tl.fromTo(".mark", { opacity: 0, scale: 1.06 }, { opacity: 1, scale: 1, duration: 1.3, ease: "power2.out" }, .4)
     // el triángulo de play se enciende como un botón presionado
     .to(".tri-glow", { opacity: 1, duration: .08, repeat: 3, yoyo: true }, "+=.25")
     .to([".tri-glow", ".tri-core"], { opacity: 1, duration: .25 })
